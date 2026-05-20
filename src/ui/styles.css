@@ -1,0 +1,519 @@
+/* Heroes & Hands — стилизация под HoMM 3 + Hearthstone:
+   тёмно-синие фоны, золотые рамки, пергаментные блики, готическая типографика. */
+
+:root {
+  --bg-deep: #0c1424;
+  --bg-mid: #142036;
+  --bg-light: #1d2c4a;
+  --gold: #d4af37;
+  --gold-bright: #f0d770;
+  --gold-dark: #8b6f1f;
+  --parchment: #f1e6c8;
+  --parchment-dark: #c9b88d;
+  --ink: #2b1f10;
+  --emerald: #2e7d4f;
+  --emerald-bright: #5dd394;
+  --crimson: #a02929;
+  --crimson-bright: #ff5a5a;
+  --steel: #6c7a89;
+  --shadow: rgba(0, 0, 0, 0.55);
+
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-body: 'IM Fell DW Pica', 'Georgia', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at top, var(--bg-light) 0%, var(--bg-mid) 50%, var(--bg-deep) 100%);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 16px;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== Шапка ====== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
+  border-bottom: 1px solid var(--gold-dark);
+  flex-shrink: 0;
+}
+.topbar .title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--gold-bright);
+  text-shadow: 0 1px 0 #000, 0 0 10px rgba(212, 175, 55, 0.35);
+}
+.topbar .subtitle {
+  font-style: italic;
+  color: var(--parchment-dark);
+  font-size: 13px;
+}
+.topbar .turn-indicator {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 1px;
+  background: linear-gradient(180deg, var(--bg-light), var(--bg-mid));
+  border: 1px solid var(--gold-dark);
+  padding: 6px 14px;
+  border-radius: 4px;
+}
+
+/* ====== Поле боя ====== */
+.battlefield {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+  padding: 16px 24px 0;
+  min-height: 0;
+}
+.arena {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+.combatants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ====== Портреты героя и врага ====== */
+.portrait {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.4)),
+    var(--bg-mid);
+  border: 2px solid var(--gold-dark);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow:
+    inset 0 0 24px rgba(0,0,0,0.6),
+    0 6px 20px var(--shadow);
+}
+.portrait .frame {
+  background: linear-gradient(135deg, #2a3a5e 0%, #15233f 100%);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 4px #000;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+.portrait .name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+.portrait .passive {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--parchment-dark);
+  margin-bottom: 8px;
+  min-height: 16px;
+}
+.portrait .intent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(160, 41, 41, 0.25);
+  border: 1px solid var(--crimson);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--crimson-bright);
+  margin-bottom: 8px;
+}
+.portrait .intent.defend {
+  background: rgba(46, 125, 79, 0.25);
+  border-color: var(--emerald);
+  color: var(--emerald-bright);
+}
+.portrait .intent.buff {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+/* Статы (hp / armor / mana) */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-label {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.stat-label.hp { background: var(--crimson); }
+.stat-label.armor { background: var(--steel); }
+.stat-label.mana { background: #2a6dc4; }
+
+.bar {
+  flex: 1;
+  height: 18px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--gold-dark);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  transition: width 250ms ease-out;
+}
+.bar-fill.hp { background: linear-gradient(180deg, #d44, #802020); }
+.bar-fill.mana { background: linear-gradient(180deg, #4a9be6, #1d4d80); }
+.bar-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Юниты героя */
+.units {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.unit {
+  background: var(--bg-light);
+  border: 1px solid var(--gold-dark);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 92px;
+}
+.unit .uname {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 12px;
+}
+.unit .ustats { color: var(--parchment-dark); }
+.unit.ranged { border-style: dashed; }
+
+/* ====== Лог боя ====== */
+.battlelog {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.2));
+  border: 1px solid var(--gold-dark);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+}
+.battlelog .title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--gold-dark);
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.battlelog .entries {
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.log-entry {
+  padding: 3px 0;
+  border-bottom: 1px dotted rgba(212, 175, 55, 0.15);
+  color: var(--parchment);
+}
+.log-entry.damage { color: var(--crimson-bright); }
+.log-entry.heal { color: var(--emerald-bright); }
+.log-entry.summon { color: var(--gold-bright); }
+.log-entry.system { color: var(--parchment-dark); font-style: italic; }
+
+/* ====== Рука карт ====== */
+.handbar {
+  flex-shrink: 0;
+  padding: 18px 24px 24px;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 100%);
+  border-top: 1px solid var(--gold-dark);
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  justify-content: center;
+}
+.hand {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex: 1;
+  justify-content: center;
+  min-height: 200px;
+}
+.deck-pile, .discard-pile {
+  width: 70px;
+  height: 100px;
+  background: var(--bg-light);
+  border: 2px solid var(--gold-dark);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  gap: 4px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+}
+.deck-pile .count, .discard-pile .count {
+  font-size: 20px;
+  color: var(--gold-bright);
+}
+
+.end-turn-btn {
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 14px 22px;
+  border: 2px solid var(--gold-bright);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+}
+.end-turn-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+}
+.end-turn-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.end-turn-btn:disabled {
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ====== Карты ====== */
+.card {
+  width: 150px;
+  height: 210px;
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at top, #fcf3d8 0%, var(--parchment) 60%, var(--parchment-dark) 100%);
+  border: 2px solid var(--gold-dark);
+  color: var(--ink);
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 8px;
+  box-shadow:
+    0 6px 16px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.4);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  user-select: none;
+  font-family: var(--font-body);
+}
+.card:hover {
+  transform: translateY(-14px) scale(1.04);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.7), 0 0 18px var(--gold);
+  z-index: 10;
+}
+.card.unplayable {
+  filter: grayscale(0.6) brightness(0.7);
+  cursor: not-allowed;
+}
+.card.unplayable:hover {
+  transform: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+.card .cost {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle at 30% 30%, #5fb1f0, #1d4d80);
+  border: 2px solid var(--gold-bright);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.card .name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold-dark);
+  margin-bottom: 6px;
+  color: #3a2a10;
+}
+.card .art {
+  flex: 0 0 90px;
+  background:
+    linear-gradient(135deg, var(--bg-mid) 0%, var(--bg-light) 100%);
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+.card .text {
+  flex: 1;
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: center;
+  color: #382814;
+  font-style: italic;
+}
+.card .type-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+}
+
+/* Тип карты — рамка-акцент */
+.card.attack { border-color: var(--crimson); box-shadow: 0 6px 16px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,80,80,0.4); }
+.card.skill { border-color: #4a9be6; box-shadow: 0 6px 16px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(120,180,255,0.4); }
+.card.summon { border-color: var(--emerald); box-shadow: 0 6px 16px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(93,211,148,0.4); }
+
+/* ====== Оверлей конца боя ====== */
+.endgame-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 24, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+.endgame-card {
+  background:
+    radial-gradient(ellipse at top, var(--bg-light) 0%, var(--bg-mid) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 36px 48px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(212,175,55,0.3);
+  max-width: 480px;
+}
+.endgame-card h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 4px;
+  color: var(--gold-bright);
+  margin: 0 0 8px;
+}
+.endgame-card.lose h1 { color: var(--crimson-bright); }
+.endgame-card p {
+  color: var(--parchment-dark);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.endgame-card button {
+  background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+  border: 2px solid var(--gold-bright);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  padding: 12px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+.endgame-card button:hover { transform: translateY(-2px); }
+
+/* Адаптив (минимально) */
+@media (max-width: 1000px) {
+  .battlefield {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .battlelog { max-height: 160px; }
+  .card { width: 130px; height: 184px; }
+}
